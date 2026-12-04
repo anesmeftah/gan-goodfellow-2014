@@ -41,7 +41,10 @@ The discriminator outputs the probability that an input image is real. The gener
 
 **Evaluation**
 
-`scripts/fid.py` computes a Fréchet distance between 10,000 generated samples and the MNIST test set. The features come from a small CNN classifier trained on MNIST (`scripts/cnn_classifier.py`), not from Inception, so the score is not comparable with standard FID values.
+Both FID scripts compare 10,000 generated samples with the MNIST test set.
+
+- `scripts/fid_inception.py`: standard FID using InceptionV3 features (via `pytorch-fid`). Comparable with published values.
+- `scripts/fid.py`: Fréchet distance on features from a small MNIST classifier (`scripts/cnn_classifier.py`). Useful as an MNIST-specific check, but not comparable with standard FID.
 
 ## Results
 
@@ -55,9 +58,8 @@ By epoch 200 the samples are dominated by a few classes, mostly 1 and 7. This is
 
 | Metric | Value |
 |--------|-------|
-| FID (CNN features) | _To be added_ |
-
-Results will be displayed here.
+| FID (InceptionV3) | _To be added_ |
+| FID (MNIST CNN features) | 37.48 |
 
 ## Project Structure
 
@@ -73,7 +75,8 @@ Results will be displayed here.
 │   ├── train.py               # GAN training
 │   ├── generate.py            # Generates 10,000 samples into generated_samples/
 │   ├── cnn_classifier.py      # MNIST classifier used as a feature extractor
-│   └── fid.py                 # FID computation
+│   ├── fid.py                 # FID on MNIST classifier features
+│   └── fid_inception.py       # Standard FID (InceptionV3)
 ├── generated/                 # Per-epoch sample grids
 ├── generated_samples/         # Samples used for evaluation
 └── data/                      # MNIST (downloaded automatically)
@@ -86,7 +89,7 @@ Run these commands from the repository root.
 ```bash
 git clone <repository-url>
 cd GAN
-pip install torch torchvision numpy scipy pillow
+pip install -r requirements.txt
 
 # Train the GAN (saves models/generator_weights.pth and generated/epoch_*.png)
 python -m scripts.train
@@ -94,7 +97,10 @@ python -m scripts.train
 # Generate 10,000 samples for evaluation
 python -m scripts.generate
 
-# Train the feature-extractor classifier, then compute FID
+# Standard FID (downloads InceptionV3 weights on first run)
+python scripts/fid_inception.py
+
+# Optional: FID on MNIST classifier features
 python scripts/cnn_classifier.py
 python scripts/fid.py
 ```
@@ -102,5 +108,5 @@ python scripts/fid.py
 ## Future Improvements
 
 - Experiment with DCGAN (convolutional generator and discriminator)
-- Improve evaluation with standard metrics (Inception-based FID, Inception Score)
+- Add Inception Score and precision/recall metrics
 - Train on more complex datasets

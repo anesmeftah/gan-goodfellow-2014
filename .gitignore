@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Dataset (downloaded automatically by torchvision)
+data/
+
+# Evaluation samples (regenerate with: python -m scripts.generate)
+generated_samples/
+
+# Editor / OS
+.vscode/
+.DS_Store

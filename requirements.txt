@@ -1,0 +1,6 @@
+torch>=2.0
+torchvision>=0.17
+numpy
+scipy
+pillow
+pytorch-fid
